@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ClearBrowse Settings</title>
+  </head>
+  <body>
+    <main class="options">
+      <header class="brand">
+        <img id="brand-icon" alt="" width="40" height="40" />
+        <h1>ClearBrowse Settings</h1>
+      </header>
+
+      <p class="error" id="page-error" role="alert" hidden></p>
+
+      <section aria-labelledby="protection-heading">
+        <h2 id="protection-heading">Protection</h2>
+        <label class="toggle-row" for="protection-toggle">
+          <span class="toggle-text"><span class="toggle-name">Protection</span><span class="toggle-desc">Block ads and trackers everywhere</span></span>
+          <input type="checkbox" id="protection-toggle" class="switch" disabled />
+        </label>
+        <label class="toggle-row" for="ads-toggle">
+          <span class="toggle-text"><span class="toggle-name">Block ads</span><span class="toggle-desc">Advertising requests</span></span>
+          <input type="checkbox" id="ads-toggle" class="switch" disabled />
+        </label>
+        <label class="toggle-row" for="trackers-toggle">
+          <span class="toggle-text"><span class="toggle-name">Block trackers</span><span class="toggle-desc">Tracking requests</span></span>
+          <input type="checkbox" id="trackers-toggle" class="switch" disabled />
+        </label>
+        <label class="toggle-row" for="cosmetic-toggle">
+          <span class="toggle-text"><span class="toggle-name">Cosmetic filtering</span><span class="toggle-desc">Hide ad placeholders on pages (takes effect on page reload until cosmetic engine ships)</span></span>
+          <input type="checkbox" id="cosmetic-toggle" class="switch" disabled />
+        </label>
+      </section>
+
+      <section aria-labelledby="appearance-heading">
+        <h2 id="appearance-heading">Appearance</h2>
+        <label for="theme-select">Theme</label>
+        <select id="theme-select">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </section>
+
+      <section aria-labelledby="whitelist-heading">
+        <h2 id="whitelist-heading">Whitelist</h2>
+        <p class="note">Sites listed here are never blocked. An entry also covers its subdomains (e.g. <code>example.com</code> covers <code>www.example.com</code>).</p>
+        <form id="whitelist-form" class="whitelist-form">
+          <label class="visually-hidden" for="whitelist-input">Website hostname</label>
+          <input id="whitelist-input" type="text" placeholder="example.com" autocomplete="off" spellcheck="false" />
+          <button type="submit" id="whitelist-add" class="btn">Add</button>
+        </form>
+        <p class="field-error" id="whitelist-error" role="alert" hidden></p>
+        <ul class="whitelist-list" id="whitelist-list"></ul>
+        <p class="note" id="whitelist-empty" hidden>No websites are whitelisted.</p>
+      </section>
+
+      <section aria-labelledby="stats-heading">
+        <h2 id="stats-heading">Statistics</h2>
+        <div id="stats-unavailable" hidden>
+          <p class="note">
+            Exact blocked-request statistics aren't available in packaged builds — the browser
+            only exposes matched-rule data to unpacked extensions. Blocking itself is unaffected,
+            and no browsing data is ever collected or transmitted.
+          </p>
+        </div>
+        <div id="stats-body" hidden>
+          <div class="stats-grid">
+            <div class="stat"><span class="stat-value" id="stat-total">0</span><span class="stat-label">All-time blocked</span></div>
+            <div class="stat"><span class="stat-value" id="stat-ads">0</span><span class="stat-label">Ads</span></div>
+            <div class="stat"><span class="stat-value" id="stat-trackers">0</span><span class="stat-label">Trackers</span></div>
+            <div class="stat"><span class="stat-value" id="stat-today">0</span><span class="stat-label">Today</span></div>
+          </div>
+          <h3>Top websites</h3>
+          <ul class="ranked-list" id="top-sites"></ul>
+          <p class="note" id="top-sites-empty" hidden>No requests have been counted yet. Browse a few pages with an unpacked build — counts appear here.</p>
+          <h3>Last 7 days</h3>
+          <ul class="ranked-list" id="recent-days"></ul>
+          <p class="note" id="recent-days-empty" hidden>No daily statistics yet.</p>
+          <button type="button" id="reset-stats" class="btn danger">Reset statistics</button>
+          <p class="note">
+            Statistics are stored only on this device (daily history kept for 90 days,
+            up to 500 websites). They are recorded solely in unpacked builds, where the
+            browser exposes matched-rule events.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="filters-heading">
+        <h2 id="filters-heading">Filter subscriptions</h2>
+        <p class="note">
+          Lists are checked hourly and re-downloaded when the publisher's expiry passes
+          (or immediately below). If a download fails, ClearBrowse keeps using the
+          previously working rules. Blocking also uses a bundled 15,000-rule baseline
+          that works fully offline.
+        </p>
+        <ul class="ranked-list" id="filter-list"></ul>
+        <p class="note" id="filter-list-empty" hidden>No filter subscriptions configured.</p>
+        <button type="button" id="update-filters" class="btn">Update filter lists now</button>
+        <p class="note" id="filter-update-status" role="status"></p>
+      </section>
+
+      <section aria-labelledby="diagnostics-heading">
+        <h2 id="diagnostics-heading">Diagnostics</h2>
+        <dl>
+          <dt>Settings schema</dt>
+          <dd id="schema-version">…</dd>
+          <dt>Static rules available to this extension</dt>
+          <dd id="diag-static">…</dd>
+          <dt>Matched-rule events this session</dt>
+          <dd id="diag-matched">…</dd>
+        </dl>
+      </section>
+
+      <section aria-labelledby="support-heading" class="support-section">
+        <h2 id="support-heading">Support ClearBrowse</h2>
+        <p class="note">If ClearBrowse is useful to you, you can support its development on Ko-fi.</p>
+        <a
+          class="btn support-btn"
+          href="https://ko-fi.com/N4E42CRX2B"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Zm13 2h2a2 2 0 1 1 0 4h-2M7 3v2m4-2v2m4-2v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Buy Me a Coffee
+        </a>
+      </section>
+    </main>
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>

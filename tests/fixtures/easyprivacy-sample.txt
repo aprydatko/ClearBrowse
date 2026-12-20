@@ -1,0 +1,15 @@
+[Adblock Plus 1.1]
+! Version: 202612112250
+! Title: EasyPrivacy
+! Expires: 4 days (update frequency)
+! Real lines sampled from https://easylist.to/easylist/easyprivacy.txt on 2026-12-11
+||00px.net^
+||18wosx.ru^
+.sharecounter.$third-party
+/statistics.js?$third-party
+?pageviews=$third-party
+###cxense-recs-in-article
+##.embed-responsive-trendmd
+||scorecardresearch.com^
+||connect.facebook.net^$third-party
+@@||example.com^$document

@@ -1,0 +1,38 @@
+{
+  "name": "clearbrowse",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "ClearBrowse — lightweight Manifest V3 ad and tracker blocker for Chrome and Microsoft Edge.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "node scripts/clean-dist.mjs && tsc --noEmit && npm run build:pages && npm run build:sw && npm run build:content && npm run copy-assets && npm run verify-dist",
+    "build:chrome": "npm run build && node scripts/prepare-browser.mjs chrome && node scripts/verify-dist.mjs",
+    "build:edge": "npm run build && node scripts/prepare-browser.mjs edge && node scripts/verify-dist.mjs",
+    "build:firefox": "npm run build && node scripts/prepare-browser.mjs firefox && node scripts/verify-dist.mjs",
+    "build:pages": "vite build --config vite.pages.config.ts",
+    "build:sw": "vite build --config vite.background.config.ts",
+    "build:content": "vite build --config vite.content.config.ts",
+    "copy-assets": "node scripts/copy-assets.mjs",
+    "verify-dist": "node scripts/verify-dist.mjs",
+    "dev": "vite build --config vite.pages.config.ts --watch",
+    "package": "npm run build && node scripts/package.mjs",
+    "package:chrome": "npm run build:chrome && node scripts/package.mjs chrome",
+    "package:edge": "npm run build:edge && node scripts/package.mjs edge",
+    "package:firefox": "npm run build:firefox && node scripts/package.mjs firefox",
+    "build:filters": "vite build --config vite.filters.config.ts",
+    "generate:baseline": "npm run build:filters && node scripts/generate-baseline.mjs",
+    "verify:baseline": "node scripts/generate-baseline.mjs --verify",
+    "check:baseline": "node scripts/check-baseline.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.32",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.4",
+    "vitest": "^3.2.4"
+  }
+}

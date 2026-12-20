@@ -1,0 +1,22 @@
+[Adblock Plus 2.0]
+! Version: 202612112237
+! Title: EasyList
+! Expires: 4 days (update frequency)
+! Real lines sampled from https://easylist.to/easylist/easylist.txt on 2026-12-11
+||0019x.com^
+||000491b06a.com^
+||bet365.com/*?affiliate=$document
+||gamdom.com/?utm_source=$document
+.biz/?re=$third-party
+&rb=&uuid=$third-party
+-ads-manager/$domain=~wordpress.org
+@@||youtube.com/get_video_info?$xmlhttprequest,domain=music.youtube.com|tv.youtube.com
+@@||jetzt.de^$generichide
+/(https?:\/\/)104\.154\..{100,}/
+###AC_ad
+example.com##.ad-banner
+example.com#@#.ad-banner
+||doubleclick.net^$important
+||ads.example.com/banner.js$script
+/tracking/pixel.gif$third-party,image
+||stats.example.org^$~third-party

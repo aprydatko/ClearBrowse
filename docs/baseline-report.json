@@ -1,0 +1,245 @@
+{
+  "generator": "scripts/generate-baseline.mjs",
+  "converterBudgets": {
+    "maxTotalRules": 15000,
+    "ads": {
+      "maxRules": 9000,
+      "maxRegexRules": 0,
+      "file": "ads.json"
+    },
+    "trackers": {
+      "maxRules": 6000,
+      "maxRegexRules": 0,
+      "file": "trackers.json"
+    }
+  },
+  "allocationShares": {
+    "exceptions": 0.08,
+    "rank0": 0.44,
+    "rank1": 0.32,
+    "rank2": 0.13,
+    "rank3": 0.03
+  },
+  "watchlist": [
+    "doubleclick.net",
+    "googlesyndication.com",
+    "googleadservices.com",
+    "criteo.com",
+    "amazon-adsystem.com",
+    "adnxs.com",
+    "google-analytics.com",
+    "scorecardresearch.com",
+    "connect.facebook.net",
+    "adsafeprotected.com"
+  ],
+  "generatedAt": "2026-12-12T00:00:06.800Z",
+  "totalRules": 15000,
+  "totalRegexRules": 0,
+  "sources": {
+    "ads": {
+      "sourceId": "easylist",
+      "url": "https://easylist.to/easylist/easylist.txt",
+      "downloadedAt": "2026-12-12T00:00:06.800Z",
+      "httpStatus": 200,
+      "bytes": 2176069,
+      "category": "ads",
+      "totalLines": 83316,
+      "metadataTitle": "EasyList",
+      "metadataVersion": "202612112357",
+      "expiresMs": 345600000,
+      "networkParsed": 58129,
+      "exceptionsParsed": 752,
+      "cosmeticParsed": 24277,
+      "cosmeticExceptionsParsed": 338,
+      "converted": 9000,
+      "regexParsed": 23,
+      "regexConverted": 0,
+      "unsupported": 3248,
+      "invalid": 2,
+      "duplicatesDropped": 1,
+      "cappedOut": 46171,
+      "reasons": {
+        "unsupported option(s): popup": 2767,
+        "regex estimated compiled complexity exceeds safe limit (Edge 2KB rule)": 10,
+        "empty pattern": 2,
+        "unsupported option(s): rewrite=abp-resource:blank-mp4": 7,
+        "unsupported option(s): rewrite=abp-resource:blank-js": 1,
+        "unsupported option(s): generichide": 167,
+        "unsupported option(s): csp=script-src 'self' data: 'unsafe-inline' 'unsafe-hashes' 'unsafe-eval'": 1,
+        "unsupported option(s): csp=default-src 'self' *.ahcdn.com fonts.gstatic.com fonts.googleapis.com https://thegay.com https://tn.thegay.com 'unsafe-inline' 'unsafe-eval' data: blob:": 1,
+        "scriptlet/js cosmetic syntax": 293,
+        "unsupported option(s): csp": 1
+      },
+      "poolByRank": {
+        "0": 51425,
+        "1": 2456,
+        "2": 1079,
+        "3": 202,
+        "4": 9
+      },
+      "selectedByRank": {
+        "0": 5263,
+        "1": 2456,
+        "2": 1079,
+        "3": 202
+      },
+      "exceptionsSelected": 542,
+      "watchlistCoverage": {
+        "doubleclick.net": {
+          "poolRules": 34,
+          "selectedRules": 34
+        },
+        "googlesyndication.com": {
+          "poolRules": 18,
+          "selectedRules": 18
+        },
+        "googleadservices.com": {
+          "poolRules": 3,
+          "selectedRules": 3
+        },
+        "criteo.com": {
+          "poolRules": 4,
+          "selectedRules": 4
+        },
+        "amazon-adsystem.com": {
+          "poolRules": 5,
+          "selectedRules": 5
+        },
+        "adnxs.com": {
+          "poolRules": 3,
+          "selectedRules": 3
+        },
+        "google-analytics.com": {
+          "poolRules": 0,
+          "selectedRules": 0
+        },
+        "scorecardresearch.com": {
+          "poolRules": 0,
+          "selectedRules": 0
+        },
+        "connect.facebook.net": {
+          "poolRules": 0,
+          "selectedRules": 0
+        },
+        "adsafeprotected.com": {
+          "poolRules": 3,
+          "selectedRules": 3
+        }
+      }
+    },
+    "trackers": {
+      "sourceId": "easyprivacy",
+      "url": "https://easylist.to/easylist/easyprivacy.txt",
+      "downloadedAt": "2026-12-12T00:00:08.070Z",
+      "httpStatus": 200,
+      "bytes": 1529251,
+      "category": "trackers",
+      "totalLines": 57825,
+      "metadataTitle": "EasyPrivacy",
+      "metadataVersion": "202612112350",
+      "expiresMs": 345600000,
+      "networkParsed": 56992,
+      "exceptionsParsed": 863,
+      "cosmeticParsed": 7,
+      "cosmeticExceptionsParsed": 0,
+      "converted": 6000,
+      "regexParsed": 7,
+      "regexConverted": 0,
+      "unsupported": 82,
+      "invalid": 1,
+      "duplicatesDropped": 5,
+      "cappedOut": 50949,
+      "reasons": {
+        "empty pattern": 1,
+        "unsupported option(s): rewrite=abp-resource:blank-js": 1,
+        "regex estimated compiled complexity exceeds safe limit (Edge 2KB rule)": 2,
+        "unsupported option(s): csp=child-src 'none'; frame-src 'self' *; worker-src 'none'": 1,
+        "unsupported option(s): csp=child-src 'none'; frame-src *; worker-src 'none'": 1,
+        "unsupported option(s): redirect=noop.js": 3,
+        "unsupported option(s): redirect=nooptext": 1,
+        "scriptlet/js cosmetic syntax": 45,
+        "unsupported option(s): redirect=chartbeat.js": 2,
+        "unsupported option(s): redirect=noopjs": 16,
+        "unsupported option(s): redirect=noopjson": 2,
+        "unsupported option(s): method=post": 1,
+        "unsupported option(s): redirect=googletagmanager_gtm.js": 1,
+        "unsupported option(s): redirect=noop.txt": 2,
+        "unsupported option(s): redirect=1x1.gif": 1,
+        "unsupported option(s): redirect-rule": 1,
+        "unsupported option(s): redirect=fingerprint2.js": 1,
+        "unsupported option(s): badfilter": 1
+      },
+      "poolByRank": {
+        "0": 47776,
+        "1": 5644,
+        "2": 3395,
+        "3": 129,
+        "4": 5
+      },
+      "selectedByRank": {
+        "0": 2748,
+        "1": 2342,
+        "2": 781,
+        "3": 129
+      },
+      "exceptionsSelected": 480,
+      "watchlistCoverage": {
+        "doubleclick.net": {
+          "poolRules": 3,
+          "selectedRules": 3
+        },
+        "googlesyndication.com": {
+          "poolRules": 2,
+          "selectedRules": 2
+        },
+        "googleadservices.com": {
+          "poolRules": 2,
+          "selectedRules": 2
+        },
+        "criteo.com": {
+          "poolRules": 3,
+          "selectedRules": 3
+        },
+        "amazon-adsystem.com": {
+          "poolRules": 0,
+          "selectedRules": 0
+        },
+        "adnxs.com": {
+          "poolRules": 0,
+          "selectedRules": 0
+        },
+        "google-analytics.com": {
+          "poolRules": 11,
+          "selectedRules": 11
+        },
+        "scorecardresearch.com": {
+          "poolRules": 3,
+          "selectedRules": 3
+        },
+        "connect.facebook.net": {
+          "poolRules": 4,
+          "selectedRules": 4
+        },
+        "adsafeprotected.com": {
+          "poolRules": 0,
+          "selectedRules": 0
+        }
+      }
+    }
+  },
+  "outputs": {
+    "ads": {
+      "file": "ads.json",
+      "rules": 9000,
+      "regexRules": 0,
+      "sha256": "995313f77f6cb6a6344276576fbb0d1335361f46f178671577a1a224db0be872"
+    },
+    "trackers": {
+      "file": "trackers.json",
+      "rules": 6000,
+      "regexRules": 0,
+      "sha256": "c82280b4a49e00bfb45e7cdc10c5d64cef6a24e9837ce2b3cb00192263499938"
+    }
+  },
+  "note": "Generated file — do not edit by hand. Regenerate with: npm run generate:baseline"
+}

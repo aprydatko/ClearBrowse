@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ClearBrowse</title>
+  </head>
+  <body>
+    <main class="popup" id="popup-root" aria-busy="true">
+      <header class="brand">
+        <img id="brand-icon" alt="" width="32" height="32" />
+        <div class="brand-text">
+          <h1>ClearBrowse</h1>
+          <p class="global-status" id="global-status">Loading…</p>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Change theme" title="Change theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+        </button>
+        <span class="status-pill" id="status-pill" role="status">…</span>
+      </header>
+
+      <div class="off-banner" id="off-banner" hidden>
+        Protection is off — ads and trackers are not blocked.
+      </div>
+
+      <section class="site" aria-label="Current website">
+        <p class="section-label">Current website</p>
+        <p class="hostname">
+          <svg class="inline-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span id="hostname">…</span>
+        </p>
+        <p class="site-status" id="site-status"></p>
+        <button type="button" id="whitelist-btn" class="btn whitelist-btn" aria-pressed="false" disabled>
+          Add to whitelist
+        </button>
+      </section>
+
+      <section class="stats" aria-label="Blocked requests today">
+        <p class="section-label">Blocked requests</p>
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat">
+            <span class="stat-value" id="stat-total">–</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-ads">–</span>
+            <span class="stat-label">Ads</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-trackers">–</span>
+            <span class="stat-label">Trackers</span>
+          </div>
+        </div>
+        <p class="stats-caption" id="stats-caption"></p>
+      </section>
+
+      <section class="toggles" aria-label="Protection settings">
+        <label class="toggle-row" for="protection-toggle">
+          <span class="toggle-text"><span class="toggle-name">Protection</span><span class="toggle-desc" id="protection-desc">Block ads and trackers</span></span>
+          <input type="checkbox" id="protection-toggle" class="switch" disabled />
+        </label>
+        <label class="toggle-row" for="ads-toggle">
+          <span class="toggle-text"><span class="toggle-name">Block ads</span><span class="toggle-desc">Advertising requests</span></span>
+          <input type="checkbox" id="ads-toggle" class="switch" disabled />
+        </label>
+        <label class="toggle-row" for="trackers-toggle">
+          <span class="toggle-text"><span class="toggle-name">Block trackers</span><span class="toggle-desc">Tracking requests</span></span>
+          <input type="checkbox" id="trackers-toggle" class="switch" disabled />
+        </label>
+      </section>
+
+      <p class="error" id="error" role="alert" hidden></p>
+
+      <button type="button" id="open-options" class="btn settings-btn">
+        <svg class="inline-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Settings
+      </button>
+      <a
+        class="btn support-btn"
+        href="https://ko-fi.com/N4E42CRX2B"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Zm13 2h2a2 2 0 1 1 0 4h-2M7 3v2m4-2v2m4-2v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Buy Me a Coffee
+      </a>
+    </main>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
