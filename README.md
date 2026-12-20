@@ -1,146 +1,163 @@
 # ClearBrowse
 
-A lightweight Manifest V3 ad and tracker blocker for Chrome and Microsoft Edge.
+A Manifest V3 browser extension that blocks many ad and tracker requests and
+hides common ad placeholders. ClearBrowse is designed to work locally and
+does not promise complete ad blocking on every site or streaming service.
 
-- No analytics or browsing-history collection. ClearBrowse fetches public filter
-  lists from easylist.to; clicking the optional Ko-fi button opens Ko-fi.
-- Settings, whitelist, filter data, and supported unpacked Chrome/Edge
-  statistics are stored locally (`chrome.storage.local`) only.
-- TypeScript + Vite, zero runtime dependencies, Declarative Net Request API.
+[![License](https://img.shields.io/github/license/aprydatko/ClearBrowse)](LICENSE)
+[![Open issues](https://img.shields.io/github/issues/aprydatko/ClearBrowse)](https://github.com/aprydatko/ClearBrowse/issues)
+
+## Browser support
+
+| Browser | Build | Availability |
+|---|---|---|
+| Google Chrome | Manifest V3; minimum version 121 | Release package prepared locally; store listing not published |
+| Microsoft Edge | Chromium Manifest V3 build | Release package prepared locally; store listing not published |
+| Mozilla Firefox | Firefox-specific Manifest V3 build and Gecko ID | Release package prepared locally; AMO review and Firefox smoke testing remain |
+
+Builds are browser-specific. Firefox uses a background-script manifest and
+excludes Chrome/Edge's unsupported DNR debug listener. No public browser-store
+listing URLs are available yet.
+
+## Download
+
+Versioned browser packages are distributed through
+[GitHub Releases](https://github.com/aprydatko/ClearBrowse/releases). If no
+release is listed yet, `v1.0.0` is still being prepared. Store listing links
+will be added only after the listings are public.
+
+## Install for local testing
+
+Requires Node.js 20+ and npm. Builds replace the contents of `dist/`, so run
+one browser target at a time.
+
+```bash
+npm ci
+npm run build:chrome   # or build:edge / build:firefox
+```
+
+- **Chrome or Edge:** open `chrome://extensions` or `edge://extensions`,
+  enable Developer mode, select **Load unpacked**, and choose the generated
+  `dist/` directory.
+- **Firefox:** open `about:debugging#/runtime/this-firefox`, choose **Load
+  Temporary Add-on**, and select `dist/manifest.json`. Temporary add-ons are
+  removed when Firefox restarts. This is a developer smoke-test method, not a
+  public end-user distribution channel.
+
+The browser-store packages are ZIP archives suitable for their respective
+submission workflows. For normal end-user installation, use a browser-store
+listing once one is published.
 
 ## Features
 
-- **Network blocking** — 15,000 bundled static rules (9,000 ads / 6,000 trackers,
-  rank-reserved allocation, reproducible generator with provenance report), plus
-  dynamically downloaded EasyList/EasyPrivacy rules (up to 19k ads / 9k trackers)
-  refreshed hourly by expiry with ETag revalidation. Failed updates always keep
-  the previously working rules.
-- **Cosmetic filtering** — per-site ad-placeholder hiding from list cosmetic
-  rules (scriptlets are never executed), exceptions honored, reacts live to
-  toggles and whitelisting.
-- **Popup** — protection/ads/trackers toggles, current-site status, whitelist
-  add/remove (subdomain-aware, priority-1000 allow rules applied immediately),
-  blocked-today counters, light/dark/system themes.
-- **Settings page** — protection & cosmetic toggles, theme, whitelist manager,
-  persistent statistics (all-time totals, per-site top list, 90-day history,
-  two-step reset), filter subscription status with manual update, diagnostics,
-  and an optional Ko-fi support link in the settings page and popup.
-- **Honest statistics** — unpacked Chrome/Edge builds expose matched-rule
-  events, so exact counts are recorded only there. Firefox does not implement
-  that event, and packaged builds show an explicit "unavailable" notice instead
-  of estimates. No `webRequest` permission is used anywhere.
+- **Network filtering:** 15,000 bundled static rules derived from EasyList and
+  EasyPrivacy, plus supported rules downloaded from those lists (up to 19,000
+  ad rules and 9,000 tracker rules). Updates check hourly and retain the last
+  working rules if an update fails.
+- **Cosmetic filtering:** hides supported ad placeholders; filter-list
+  scriptlets are not executed.
+- **Site controls:** per-site allowlisting and separate protection, ad,
+  tracker, and cosmetic-filter toggles.
+- **Settings:** light, dark, and system themes; filter-list update controls;
+  and local statistics where the browser build supports them.
+- **No analytics:** settings and whitelist entries are stored locally. Exact
+  matched-request statistics are available only in unpacked Chrome/Edge
+  development builds; packaged builds and Firefox report them as unavailable.
 
-The MIT license covers ClearBrowse-authored code. Generated filter rules are
-derived from EasyList/EasyPrivacy and retain their upstream licensing; see
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+## Known limitations
 
-Supported/unsupported filter syntax is documented in
-[`docs/FILTER-SYNTAX.md`](docs/FILTER-SYNTAX.md) — ClearBrowse deliberately does
-**not** claim full Adblock Plus/uBlock Origin compatibility (no scriptlets,
-no `$redirect`/`$csp`/`$popup`, no static-baseline regex rules).
+- ClearBrowse supports a subset of Adblock-style syntax, not full Adblock Plus
+  or uBlock Origin compatibility. It does not execute filter-list scriptlets.
+  See [filter syntax support](docs/FILTER-SYNTAX.md).
+- Ads served from the same first-party endpoints as video can evade request
+  filters or interrupt playback. In-video creator sponsorships are not
+  automatically detected or skipped.
+- Firefox has a documented AMO linter warning for an EasyPrivacy rule that
+  blocks a coin-mining script URL; the rule itself is not executable code and
+  is retained for filtering coverage. Firefox behavior still needs a manual
+  smoke test. See the [Firefox validation report](docs/FIREFOX_AMO_VALIDATION_REPORT.md).
+- Browser-store listings have not been published.
 
-Video platforms: built-in cosmetic rules hide common visible YouTube ad
-placements, while EasyList and EasyPrivacy block matching ad/tracker requests
-on supported platforms. Streaming services may serve ads from the same
-first-party video endpoints, so request filters can fail or interrupt playback;
-complete blocking is not guaranteed. Creator-read sponsorships inside videos
-require separate timestamp data, which ClearBrowse does not currently fetch.
+## Privacy and security
 
-## Install (unpacked, for testing)
+ClearBrowse does not send browsing history, page URLs, settings, whitelist
+entries, or statistics to a ClearBrowse server. It downloads public filter
+lists from `easylist.to`; the list server and network providers can receive
+ordinary connection metadata such as an IP address. See the
+[Privacy Policy](docs/privacy-policy.html) and
+[permission explanations](docs/PERMISSIONS.md).
 
-1. Run `npm run build` (or unzip `clearbrowse-v1.0.0.zip`).
-2. Copy the resulting **`dist/` directory** somewhere stable (into a fresh empty
-   folder — don't merge over an older copy).
-3. Open `edge://extensions` (or `chrome://extensions`), enable **Developer mode**.
-4. **Load unpacked** → select the `dist/` folder.
-5. Pin ClearBrowse and click its icon: toggles take effect immediately.
-   For statistics and "Update filter lists now" to populate, browse a few pages
-   and/or use the Settings page update button (unpacked build).
+## Support
 
-## Browser builds and releases
+If ClearBrowse is useful to you, you can
+[support development on Ko-fi](https://ko-fi.com/N4E42CRX2B).
 
-Chrome and Edge use the same Manifest V3 codebase; Firefox gets its required
-background-script manifest, stable Gecko ID, no-data-collection declaration,
-and a background bundle without the unsupported DNR debug listener. Build
-outputs are created in `dist/` and are overwritten by the next target build.
+## License
+
+ClearBrowse-authored code is licensed under the [MIT License](LICENSE).
+Generated and downloaded EasyList/EasyPrivacy filter data retains its
+upstream terms; see [third-party notices](THIRD_PARTY_NOTICES.md).
+
+## Development
 
 ```bash
+npm ci
+npm run typecheck
+npm test
+npm run check:baseline
+npm run verify:baseline
 npm run build:chrome
 npm run build:edge
 npm run build:firefox
-
-npm run package:chrome   # clearbrowse-chrome-v1.0.0.zip
-npm run package:edge     # clearbrowse-edge-v1.0.0.zip
-npm run package:firefox  # clearbrowse-firefox-v1.0.0.zip
 ```
 
-Firefox's DNR behavior and the generated Firefox package still need a manual
-smoke test in Firefox before AMO submission. Chrome and Edge should also be
-tested unpacked in their respective browsers before store upload. The package
-commands produce store upload ZIPs; they do not publish or upload them.
-
-Before making the repository public or submitting to a store:
-
-- Verify the publisher contact and effective date in
-  [`docs/PRIVACY-POLICY.md`](docs/PRIVACY-POLICY.md), and host that policy at a
-  public HTTPS URL for store submissions.
-- Replace placeholder branding and create store screenshots/promotional
-  assets; complete the store privacy/data-use declarations.
-- Run the CI-equivalent checks below and review the final diff before tagging.
-
-## Develop
-
-Requires Node.js 20+.
-
-```bash
-npm install
-npm run typecheck        # tsc --noEmit
-npm test                 # vitest (unit + integration over real list samples & generated files)
-npm run build            # clean production build into dist/ (verified; fails on rule/permission/version drift)
-npm run package          # build + clearbrowse-v<version>.zip
-npm run build:chrome     # Chrome store manifest
-npm run build:edge       # Edge store manifest
-npm run build:firefox    # Firefox background-script manifest
-npm run check:baseline   # audit generated rules: validity, ranks, exceptions, watchlist coverage
-npm run verify:baseline  # verify bundled lists against provenance report
-```
+The browser build commands each generate and verify their target in `dist/`.
+The next target build replaces that directory. The corresponding
+`npm run package:chrome`, `npm run package:edge`, and `npm run package:firefox`
+commands create store-upload ZIPs in the repository root. To package into a
+separate destination without overwriting existing archives, set
+`CLEARBROWSE_PACKAGE_OUTPUT_DIR` (relative to the repository root).
 
 ### Baseline regeneration
 
 ```bash
-npm run generate:baseline   # download lists, convert, atomically rewrite public/rules/
-npm run verify:baseline     # rehash public/rules/ against docs/baseline-report.json
+npm run generate:baseline
+npm run verify:baseline
 ```
 
-Regeneration needs network access to easylist.to and never overwrites a working
-baseline on failure. Identical inputs + configuration produce identical files.
+Regeneration downloads lists from `easylist.to` and never overwrites a working
+baseline on failure. Identical inputs and configuration produce identical
+generated rules.
 
 ## Architecture
 
-```
+```text
 src/
-  background/   service-worker, rule-manager (DNR state), statistics (session+persistent)
-  popup/        popup UI + pure site-status view model
-  options/      settings page + pure stats aggregation
+  background/   service worker, DNR rule manager, statistics
+  popup/        popup UI and site-status view model
+  options/      settings UI and statistics aggregation
   content/      cosmetic-filter content script
-  filters/      filter-parser, filter-converter, cosmetic-index, filter-manager (updater)
+  filters/      parser, converter, cosmetic index, filter updater
   storage/      typed versioned chrome.storage.local layer
-  shared/       types, constants, messaging, utils
-public/rules/   generated static baseline (committed; provenance in docs/baseline-report.json)
-tests/          unit + integration (real EasyList/EasyPrivacy samples, generated JSON audit)
-scripts/        baseline generator, dist verifier, packaging
-docs/           FILTER-SYNTAX, PERMISSIONS, PRIVACY-POLICY, EDGE-CHECKLIST, DEBUGGING-EDGE
+  shared/       types, constants, messaging, utilities
+public/rules/   generated static baseline and provenance report
+tests/          unit and integration tests
+scripts/        baseline generator, distribution verifier, packager
+docs/           privacy, permissions, syntax, browser validation
 ```
 
 ## Documentation
 
-- [`docs/FILTER-SYNTAX.md`](docs/FILTER-SYNTAX.md) — supported/unsupported syntax, allocation, lists
-- [`docs/PERMISSIONS.md`](docs/PERMISSIONS.md) — every permission justified
-- [`docs/PRIVACY-POLICY.md`](docs/PRIVACY-POLICY.md) — privacy policy
-- [`docs/privacy-policy.html`](docs/privacy-policy.html) — static privacy policy page for GitHub Pages
-- [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) — upstream filter-list terms
-- [`docs/EDGE-CHECKLIST.md`](docs/EDGE-CHECKLIST.md) — Microsoft Edge publication checklist
-- [`docs/DEBUGGING-EDGE.md`](docs/DEBUGGING-EDGE.md) — manual Edge diagnostics (DNR + statistics)
-- [`docs/FIREFOX_AMO_COMPATIBILITY.md`](docs/FIREFOX_AMO_COMPATIBILITY.md) — Firefox-specific manifest, API, and filter-warning decisions
-- [`docs/FIREFOX_AMO_VALIDATION_REPORT.md`](docs/FIREFOX_AMO_VALIDATION_REPORT.md) — Firefox package validation results and remaining checks
-- [`docs/baseline-report.json`](docs/baseline-report.json) — generated baseline provenance & counts
+- [Filter syntax and support limits](docs/FILTER-SYNTAX.md)
+- [Permissions](docs/PERMISSIONS.md)
+- [Privacy Policy](docs/privacy-policy.html) and
+  [privacy policy source](docs/PRIVACY-POLICY.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
+- [Microsoft Edge publication checklist](docs/EDGE-CHECKLIST.md)
+- [Edge debugging guide](docs/DEBUGGING-EDGE.md)
+- [Firefox AMO compatibility](docs/FIREFOX_AMO_COMPATIBILITY.md) and
+  [validation report](docs/FIREFOX_AMO_VALIDATION_REPORT.md)
+- [Generated baseline provenance](docs/baseline-report.json)
+- [Prepared v1.0.0 release notes](docs/releases/v1.0.0.md)
+- [Release preparation report](docs/GITHUB_RELEASE_PREPARATION_REPORT.md)
+- [Baseline provenance](docs/baseline-report.json)
