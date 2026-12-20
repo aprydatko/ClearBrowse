@@ -19,6 +19,21 @@ if (manifest.version !== pkg.version) {
   fail(`manifest version ${manifest.version} does not match package.json version ${pkg.version}`);
 }
 
+const gecko = manifest.browser_specific_settings?.gecko;
+const isFirefox = Boolean(gecko);
+const isFirefoxBuild = isFirefox || process.env.CLEARBROWSE_BROWSER_TARGET === "firefox";
+if (isFirefox) {
+  if (gecko.id !== "clearbrowse@aprydatko") {
+    fail('Firefox manifest must use the stable Gecko ID "clearbrowse@aprydatko"');
+  }
+  if (JSON.stringify(gecko.data_collection_permissions?.required) !== JSON.stringify(["none"])) {
+    fail('Firefox manifest must declare data_collection_permissions.required as ["none"]');
+  }
+  if ((manifest.permissions ?? []).includes("declarativeNetRequestFeedback")) {
+    fail("Firefox manifest must not request unsupported declarativeNetRequestFeedback");
+  }
+}
+
 const required = [
   manifest.background?.service_worker,
   ...(manifest.background?.scripts ?? []),
@@ -31,6 +46,15 @@ const required = [
 
 const missing = required.filter((p) => !existsSync(join(dist, p)));
 if (missing.length) fail(`missing files referenced by manifest: ${missing.join(", ")}`);
+
+const backgroundFile = manifest.background?.service_worker ?? manifest.background?.scripts?.[0];
+const backgroundSource = backgroundFile ? readFileSync(join(dist, backgroundFile), "utf8") : "";
+if (isFirefoxBuild && backgroundSource.includes("onRuleMatchedDebug")) {
+  fail("Firefox background bundle contains unsupported onRuleMatchedDebug code");
+}
+if (!isFirefoxBuild && !backgroundSource.includes("onRuleMatchedDebug")) {
+  fail("Chrome/Edge background bundle is missing unpacked-build debug statistics");
+}
 
 const VALID_DNR_RESOURCE_TYPES = new Set([
   "main_frame", "sub_frame", "stylesheet", "script", "image", "font", "object",

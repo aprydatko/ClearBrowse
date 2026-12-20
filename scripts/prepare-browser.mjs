@@ -27,6 +27,15 @@ if (target === "firefox") {
   }
   manifest.background = { scripts: [serviceWorker] };
   delete manifest.minimum_chrome_version;
+  manifest.permissions = manifest.permissions.filter((permission) => permission !== "declarativeNetRequestFeedback");
+  manifest.browser_specific_settings = {
+    ...(manifest.browser_specific_settings ?? {}),
+    gecko: {
+      ...(manifest.browser_specific_settings?.gecko ?? {}),
+      id: "clearbrowse@aprydatko",
+      data_collection_permissions: { required: ["none"] },
+    },
+  };
 }
 
 writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);

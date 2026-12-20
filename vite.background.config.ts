@@ -1,6 +1,9 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  define: {
+    __CLEARBROWSE_FIREFOX__: JSON.stringify(process.env.CLEARBROWSE_BROWSER_TARGET === "firefox"),
+  },
   publicDir: false,
   build: {
     outDir: "dist/src/background",

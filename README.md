@@ -4,8 +4,8 @@ A lightweight Manifest V3 ad and tracker blocker for Chrome and Microsoft Edge.
 
 - No analytics or browsing-history collection. ClearBrowse fetches public filter
   lists from easylist.to; clicking the optional Ko-fi button opens Ko-fi.
-- Settings, whitelist, filter data, and (unpacked-build) statistics are stored
-  locally (`chrome.storage.local`) only.
+- Settings, whitelist, filter data, and supported unpacked Chrome/Edge
+  statistics are stored locally (`chrome.storage.local`) only.
 - TypeScript + Vite, zero runtime dependencies, Declarative Net Request API.
 
 ## Features
@@ -25,10 +25,10 @@ A lightweight Manifest V3 ad and tracker blocker for Chrome and Microsoft Edge.
   persistent statistics (all-time totals, per-site top list, 90-day history,
   two-step reset), filter subscription status with manual update, diagnostics,
   and an optional Ko-fi support link in the settings page and popup.
-- **Honest statistics** — browsers only expose matched-rule events to unpacked
-  extensions, so exact counts are recorded in unpacked builds; packaged builds
-  show an explicit "unavailable" notice instead of estimates. No `webRequest`
-  permission is used anywhere.
+- **Honest statistics** — unpacked Chrome/Edge builds expose matched-rule
+  events, so exact counts are recorded only there. Firefox does not implement
+  that event, and packaged builds show an explicit "unavailable" notice instead
+  of estimates. No `webRequest` permission is used anywhere.
 
 The MIT license covers ClearBrowse-authored code. Generated filter rules are
 derived from EasyList/EasyPrivacy and retain their upstream licensing; see
@@ -59,9 +59,10 @@ require separate timestamp data, which ClearBrowse does not currently fetch.
 
 ## Browser builds and releases
 
-Chrome and Edge use the same Manifest V3 codebase; Firefox gets a manifest with
-the background script entry Firefox requires. Build outputs are created in
-`dist/` and are overwritten by the next target build.
+Chrome and Edge use the same Manifest V3 codebase; Firefox gets its required
+background-script manifest, stable Gecko ID, no-data-collection declaration,
+and a background bundle without the unsupported DNR debug listener. Build
+outputs are created in `dist/` and are overwritten by the next target build.
 
 ```bash
 npm run build:chrome
@@ -139,4 +140,6 @@ docs/           FILTER-SYNTAX, PERMISSIONS, PRIVACY-POLICY, EDGE-CHECKLIST, DEBU
 - [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) — upstream filter-list terms
 - [`docs/EDGE-CHECKLIST.md`](docs/EDGE-CHECKLIST.md) — Microsoft Edge publication checklist
 - [`docs/DEBUGGING-EDGE.md`](docs/DEBUGGING-EDGE.md) — manual Edge diagnostics (DNR + statistics)
+- [`docs/FIREFOX_AMO_COMPATIBILITY.md`](docs/FIREFOX_AMO_COMPATIBILITY.md) — Firefox-specific manifest, API, and filter-warning decisions
+- [`docs/FIREFOX_AMO_VALIDATION_REPORT.md`](docs/FIREFOX_AMO_VALIDATION_REPORT.md) — Firefox package validation results and remaining checks
 - [`docs/baseline-report.json`](docs/baseline-report.json) — generated baseline provenance & counts

@@ -83,7 +83,7 @@ export const EMPTY_STATS: Stats = {
 export interface ExtensionState {
   settings: Settings;
   whitelist: Whitelist;
-  /** Exact counts are only populated in unpacked/development builds (see statistics.ts). */
+  /** Exact counts are available only in unpacked Chrome/Edge builds (see statistics.ts). */
   statsAvailable: boolean;
   stats: Stats;
 }

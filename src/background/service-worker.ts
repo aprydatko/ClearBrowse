@@ -23,6 +23,8 @@ import {
   sessionCounter,
 } from "./statistics.js";
 
+declare const __CLEARBROWSE_FIREFOX__: boolean;
+
 /**
  * Background service worker (Phase 1).
  *
@@ -32,17 +34,16 @@ import {
  * Rule application (rule-manager) and filter updates replace/augment this
  * file in later phases without changing the messaging contract.
  *
- * Statistics note (approved Option B): exact per-rule counts are only
- * available to unpacked extensions via onRuleMatchedDebug, so statsAvailable
- * is true only for unpacked installs. Production correctly reports false and
- * the UI explains why instead of showing invented numbers. No webRequest
+ * Statistics note: exact per-rule counts are available only in unpacked
+ * Chrome/Edge builds via onRuleMatchedDebug. Firefox does not implement that
+ * event, and packaged builds report statistics as unavailable. No webRequest
  * permission is requested for statistics.
  */
 
 async function buildState(): Promise<ExtensionState> {
   const [settings, whitelist, stats] = await Promise.all([getSettings(), getWhitelist(), getStats()]);
   const manifest = chrome.runtime.getManifest();
-  const statsAvailable = !("update_url" in manifest); // unpacked installs have no update_url
+  const statsAvailable = !__CLEARBROWSE_FIREFOX__ && !("update_url" in manifest);
   return { settings, whitelist, statsAvailable, stats };
 }
 
@@ -135,7 +136,6 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 
 onMessage((message) => handle(message));
 
-// Session statistics via DNR debug events: fires only for unpacked installs
-// (see statistics.ts). Registration is guarded; packaged builds simply never
-// receive events and the popup reports stats as unavailable there.
-registerSessionStatsListener();
+// Firefox does not implement this debug event; its build removes this branch.
+// Chrome and Edge expose it for unpacked installs only.
+if (!__CLEARBROWSE_FIREFOX__) registerSessionStatsListener();

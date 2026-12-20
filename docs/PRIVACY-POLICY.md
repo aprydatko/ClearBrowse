@@ -8,7 +8,8 @@ Effective: 2026-12-20
 
 ClearBrowse blocks advertisements and trackers locally in your browser.
 ClearBrowse operates no analytics and does not collect browsing history.
-Settings, whitelist entries, and statistics are stored on your device.
+Settings and whitelist entries are stored on your device. Exact request
+statistics are available only in unpacked Chrome/Edge builds and stay local.
 
 ## What ClearBrowse stores locally
 
@@ -20,11 +21,11 @@ on your device:
 - **Filter-list data** — the public filter lists downloaded from
   easylist.to (EasyList/EasyPrivacy), converted blocking rules, cosmetic
   selectors, and download metadata (timestamps, sizes, rule counts).
-- **Statistics (unpacked/development builds only)** — because browsers only
-  expose matched-rule events to unpacked extensions, exact blocked-request
+- **Statistics (unpacked Chrome/Edge builds only)** — exact blocked-request
   counts (totals, per-website counts for up to 500 sites, 90 days of daily
-  totals) are recorded only in development/unpacked installs. In packaged
-  store builds, ClearBrowse records **no** request statistics at all.
+  totals) are recorded only in unpacked Chrome/Edge installs. Firefox does not
+  implement the matched-rule debug event, and packaged builds record **no**
+  request statistics at all.
   Statistics never leave the device and can be erased anytime from
   Settings → Statistics → Reset statistics.
 
@@ -48,9 +49,9 @@ on your device:
 Each permission and its justification is documented in
 `docs/PERMISSIONS.md`. In short: storage (local settings), declarative net
 request (blocking rules), alarms (update schedule), activeTab (the current
-site shown in the popup), declarativeNetRequestFeedback (unpacked-only
-statistics events; inert in packaged builds), and host access for the
-content script that applies cosmetic hiding rules.
+site shown in the popup), declarativeNetRequestFeedback (unpacked Chrome/Edge
+statistics only; absent in Firefox and inert in packaged builds), and host
+access for the content script that applies cosmetic hiding rules.
 
 ## Third-party lists
 

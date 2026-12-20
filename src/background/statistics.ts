@@ -12,11 +12,12 @@ import { getStats, setStats } from "../storage/storage.js";
 /**
  * Statistics (Phase 4: persistent; Phase 3: session).
  *
- * Event source is `chrome.declarativeNetRequest.onRuleMatchedDebug`, which
- * only fires for **unpacked** extensions with the
- * `declarativeNetRequestFeedback` permission (approved Option B). Packaged
- * builds receive no events; the UI then reports statistics as unavailable
- * rather than showing fabricated zeroes. No webRequest permission is used.
+ * Event source is `chrome.declarativeNetRequest.onRuleMatchedDebug`, available
+ * only in unpacked Chrome/Edge builds with `declarativeNetRequestFeedback`.
+ * Firefox does not implement this event and its build excludes the listener.
+ * Other packaged builds receive no events; the UI reports statistics as
+ * unavailable rather than showing fabricated zeroes. No webRequest permission
+ * is used.
  *
  * Two layers:
  *  - SessionCounter: in-memory counts since this worker started (popup).
