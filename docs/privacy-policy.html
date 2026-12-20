@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="The ClearBrowse Privacy Policy explains local data use, filter-list downloads, permissions, and retention."
+    >
+    <title>Privacy Policy — ClearBrowse</title>
+    <link rel="stylesheet" href="assets/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="index.html" aria-label="ClearBrowse home">ClearBrowse</a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="privacy-policy.html" aria-current="page">Privacy policy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="shell policy-layout">
+      <article class="policy">
+        <header class="policy-header">
+          <p class="eyebrow">ClearBrowse · Browser extension</p>
+          <h1>Privacy Policy</h1>
+          <p class="effective-date">Effective date: December 20, 2026</p>
+          <p class="lead">
+            ClearBrowse blocks ads and trackers locally. This policy describes
+            what the extension handles on your device and what network requests
+            it makes.
+          </p>
+        </header>
+
+        <nav class="contents" aria-label="Policy contents">
+          <h2>On this page</h2>
+          <ol>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#local-data">Information handled locally</a></li>
+            <li><a href="#network">Network requests and external services</a></li>
+            <li><a href="#permissions">Browser permissions</a></li>
+            <li><a href="#third-parties">Third-party services and filter lists</a></li>
+            <li><a href="#retention">Retention and deletion</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ol>
+        </nav>
+
+        <section id="overview">
+          <h2>1. Overview</h2>
+          <p>
+            ClearBrowse is an ad and tracker blocking extension for Google
+            Chrome, Mozilla Firefox, and Microsoft Edge. It applies browser
+            network rules and cosmetic hiding rules on your device. It does not
+            operate user accounts, analytics, advertising, synchronization, or
+            telemetry services.
+          </p>
+          <p>
+            ClearBrowse does not send your browsing history, page URLs,
+            whitelist, settings, or locally recorded statistics to the
+            publisher. It does make requests to download public filter lists,
+            as described below.
+          </p>
+        </section>
+
+        <section id="local-data">
+          <h2>2. Information handled locally</h2>
+          <p>
+            Extension data is stored in the browser's local extension storage
+            (`chrome.storage.local`). It is not synchronized to a publisher
+            service.
+          </p>
+          <ul>
+            <li>
+              <strong>Settings:</strong> protection, ad, tracker, cosmetic
+              filtering, and theme preferences.
+            </li>
+            <li>
+              <strong>Whitelist:</strong> hostnames you choose to exempt from
+              filtering.
+            </li>
+            <li>
+              <strong>Filter data:</strong> downloaded filter text, converted
+              network rules and cosmetic selectors derived from public filter
+              lists, and list metadata such as update time, validators,
+              expiry, and rule counts. Raw response text is processed in
+              memory during an update and is not saved in extension storage.
+            </li>
+            <li>
+              <strong>Current tab hostname:</strong> when the popup is opened,
+              ClearBrowse reads the active tab URL to display its hostname and
+              to support whitelisting. The hostname is processed within the
+              extension; it is not sent to a remote service. It is saved only
+              if you add it to your whitelist.
+            </li>
+            <li>
+              <strong>Development statistics:</strong> unpacked Chrome and
+              Edge builds can record blocked-request counts, hostnames, and
+              daily totals. These statistics are local and are available only
+              where the browser provides the debug event. Firefox does not
+              implement that event, and packaged store builds do not record
+              request statistics.
+            </li>
+          </ul>
+          <p>
+            The page content script reads the page hostname to apply matching
+            cosmetic selectors. It does not transmit page text, images, or
+            other content.
+          </p>
+        </section>
+
+        <section id="network">
+          <h2>3. Network requests and external services</h2>
+          <h3>Filter-list downloads</h3>
+          <p>
+            The extension downloads the public EasyList and EasyPrivacy lists
+            from <code>easylist.to</code> over HTTPS. It checks for updates on
+            an hourly alarm and downloads a list when its published expiry
+            passes; you can also request an update from Settings. Conditional
+            requests may include the list server's ETag or Last-Modified
+            validator so unchanged lists do not need to be downloaded again.
+          </p>
+          <p>
+            These requests identify the public list being requested. The
+            extension does not add your page URL, browsing history, settings,
+            whitelist, or statistics to them. As with ordinary internet
+            requests, the list server and network providers can receive your
+            IP address and standard connection/request metadata.
+          </p>
+
+          <h3>Optional Ko-fi link</h3>
+          <p>
+            The popup and Settings page contain an optional link to Ko-fi. It
+            opens only when you click it. ClearBrowse does not load Ko-fi
+            scripts or contact Ko-fi in the background. Once you visit Ko-fi,
+            its own privacy policy and practices apply.
+          </p>
+
+          <h3>Policy website</h3>
+          <p>
+            This policy website is a static page and does not embed analytics,
+            advertising, external fonts, or third-party scripts. When served
+            through GitHub Pages, GitHub may process visitor connection and
+            security information under
+            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-notice">
+              GitHub's privacy notice
+            </a>.
+          </p>
+        </section>
+
+        <section id="permissions">
+          <h2>4. Browser permissions</h2>
+          <p>ClearBrowse uses these permissions for the following functions:</p>
+          <ul>
+            <li>
+              <strong>Storage:</strong> save settings, whitelist entries,
+              filter data, and supported local development statistics.
+            </li>
+            <li>
+              <strong>Declarative Net Request:</strong> apply static and
+              dynamic ad/tracker blocking rules in the browser.
+            </li>
+            <li>
+              <strong>Alarms:</strong> check periodically whether filter lists
+              are due for an update.
+            </li>
+            <li>
+              <strong>Active tab:</strong> read the current tab URL when you
+              open the popup so it can show the hostname and offer
+              whitelisting.
+            </li>
+            <li>
+              <strong>Host access to HTTP and HTTPS pages:</strong> run the
+              cosmetic-filter content script on pages and make requests to
+              the filter-list host.
+            </li>
+            <li>
+              <strong>Declarative Net Request feedback (unpacked Chrome and
+              Edge only):</strong> receive local debug events used for
+              development statistics. Firefox builds omit this unsupported
+              permission and listener.
+            </li>
+          </ul>
+          <p>
+            ClearBrowse does not request the <code>webRequest</code>,
+            browsing-history, cookies, or account permissions.
+          </p>
+        </section>
+
+        <section id="third-parties">
+          <h2>5. Third-party services and filter lists</h2>
+          <p>
+            EasyList and EasyPrivacy are independent community filter-list
+            projects. ClearBrowse downloads their public text and converts
+            supported rules; it does not execute scripts or code from those
+            lists. The lists retain their own license terms:
+            <a href="https://easylist.to/pages/licence.html">EasyList license information</a>.
+          </p>
+          <p>
+            ClearBrowse does not include analytics or telemetry providers.
+            The Ko-fi link is optional and user-initiated, as described above.
+          </p>
+        </section>
+
+        <section id="retention">
+          <h2>6. Retention and deletion</h2>
+          <p>
+            Settings, whitelist entries, and cached filter data remain in local
+            extension storage until you clear that storage or uninstall
+            ClearBrowse. Filter data is replaced when a list is successfully
+            updated. If an update fails, the last working rules are retained.
+          </p>
+          <p>
+            In supported unpacked Chrome and Edge builds, daily statistics are
+            retained for up to 90 days, per-host counts are capped at 500
+            hostnames, and all-time totals remain until reset. Use Settings →
+            Statistics → Reset statistics to clear the counters. Firefox and
+            packaged store builds do not record these request statistics.
+          </p>
+        </section>
+
+        <section id="contact">
+          <h2>7. Changes and contact</h2>
+          <p>
+            ClearBrowse is a general-audience browser utility. This policy
+            will be updated if ClearBrowse's data practices
+            change. The effective date at the top identifies the current
+            version. This policy is informational and is not legal advice.
+          </p>
+          <address>
+            Arthur Prydatko<br>
+            <a href="mailto:artyrpridatko@gmail.com">artyrpridatko@gmail.com</a>
+          </address>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <p>ClearBrowse</p>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="https://github.com/aprydatko/ClearBrowse">GitHub repository</a>
+          <a href="mailto:artyrpridatko@gmail.com">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

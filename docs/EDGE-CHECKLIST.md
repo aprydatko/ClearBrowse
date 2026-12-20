@@ -40,7 +40,9 @@ npm run verify:baseline && npm run build && npm run package
 
 ## Privacy & store declarations
 - [x] Privacy policy (`docs/PRIVACY-POLICY.md`) includes publisher contact and date
-- [x] Data practices: no collection, no sale/share, local-only storage
+- [x] Data practices: no analytics or transmission of page/user data; settings,
+      whitelist and supported statistics stay local. Filter-list requests may
+      expose ordinary network metadata; Ko-fi opens only on user click.
 - [ ] **TODO** Complete Edge Partner Center privacy/data-use questionnaire
       consistently with the policy (filter-list downloads and user-clicked Ko-fi link)
 - [ ] **TODO** Support URL / contact email in the listing
@@ -55,7 +57,8 @@ npm run verify:baseline && npm run build && npm run package
 
 ## Submission notes draft
 - MV3 ad blocker using Declarative Net Request (static baseline + dynamic
-  runtime rules). No data collection; statistics are unpacked-only and local.
-  Filter lists are public EasyList/EasyPrivacy downloads from easylist.to.
+  runtime rules). No analytics or transmission of page/user data; unpacked
+  Chrome/Edge statistics are local. Public EasyList/EasyPrivacy downloads may
+  expose ordinary network metadata such as IP address.
   `declarativeNetRequestFeedback` is used solely for unpacked-build session
-  statistics and is inert in the packaged build.
+  statistics; Ko-fi opens only after a user click.

@@ -22,5 +22,5 @@ The build fails (`scripts/verify-dist.mjs`) if an unapproved permission appears.
 - **No `tabs`** (beyond `activeTab`), **no `history`, no `cookies`, no `scripting`**,
   no remote-code hosts, no analytics endpoints.
 - Filter lists are fetched over HTTPS from easylist.to (EasyList / EasyPrivacy) only.
-  Only the list contents are downloaded; no user data is sent with those requests
-  beyond the browser's ordinary request headers.
+  Requests include ordinary browser/network metadata and may include
+  conditional list validators, but no page or user data is added.

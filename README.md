@@ -137,6 +137,7 @@ docs/           FILTER-SYNTAX, PERMISSIONS, PRIVACY-POLICY, EDGE-CHECKLIST, DEBU
 - [`docs/FILTER-SYNTAX.md`](docs/FILTER-SYNTAX.md) — supported/unsupported syntax, allocation, lists
 - [`docs/PERMISSIONS.md`](docs/PERMISSIONS.md) — every permission justified
 - [`docs/PRIVACY-POLICY.md`](docs/PRIVACY-POLICY.md) — privacy policy
+- [`docs/privacy-policy.html`](docs/privacy-policy.html) — static privacy policy page for GitHub Pages
 - [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) — upstream filter-list terms
 - [`docs/EDGE-CHECKLIST.md`](docs/EDGE-CHECKLIST.md) — Microsoft Edge publication checklist
 - [`docs/DEBUGGING-EDGE.md`](docs/DEBUGGING-EDGE.md) — manual Edge diagnostics (DNR + statistics)
