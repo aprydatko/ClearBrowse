@@ -25,7 +25,7 @@
     "package:firefox": "npm run build:firefox && node scripts/package.mjs firefox",
     "build:filters": "vite build --config vite.filters.config.ts",
     "generate:baseline": "npm run build:filters && node scripts/generate-baseline.mjs",
-    "verify:baseline": "node scripts/generate-baseline.mjs --verify",
+    "verify:baseline": "npm run build:filters && node scripts/generate-baseline.mjs --verify",
     "check:baseline": "node scripts/check-baseline.mjs"
   },
   "devDependencies": {
