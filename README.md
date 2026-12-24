@@ -13,18 +13,18 @@ does not promise complete ad blocking on every site or streaming service.
 |---|---|---|
 | Google Chrome | Manifest V3; minimum version 121 | Release package prepared locally; store listing not published |
 | Microsoft Edge | Chromium Manifest V3 build | Release package prepared locally; store listing not published |
-| Mozilla Firefox | Firefox-specific Manifest V3 build and Gecko ID | Release package prepared locally; AMO review and Firefox smoke testing remain |
+| Mozilla Firefox | Firefox-specific Manifest V3 build and Gecko ID | [Install version 1.0.0 from Firefox Add-ons](https://addons.mozilla.org/addon/clearbrowse-ad-tracker-blocker/) (passed Mozilla automated screening) |
 
 Builds are browser-specific. Firefox uses a background-script manifest and
-excludes Chrome/Edge's unsupported DNR debug listener. No public browser-store
-listing URLs are available yet.
+excludes Chrome/Edge's unsupported DNR debug listener. The Firefox Add-ons
+listing is public; Chrome and Edge store listings are not published.
 
 ## Download
 
 Versioned browser packages are distributed through
 [GitHub Releases](https://github.com/aprydatko/ClearBrowse/releases). If no
-release is listed yet, `v1.0.0` is still being prepared. Store listing links
-will be added only after the listings are public.
+release is listed yet, `v1.0.0` is still being prepared. For Firefox, install
+from the [Firefox Add-ons listing](https://addons.mozilla.org/addon/clearbrowse-ad-tracker-blocker/).
 
 ## Install for local testing
 
@@ -45,8 +45,8 @@ npm run build:chrome   # or build:edge / build:firefox
   public end-user distribution channel.
 
 The browser-store packages are ZIP archives suitable for their respective
-submission workflows. For normal end-user installation, use a browser-store
-listing once one is published.
+submission workflows. For normal end-user Firefox installation, use the
+[Firefox Add-ons listing](https://addons.mozilla.org/addon/clearbrowse-ad-tracker-blocker/).
 
 ## Features
 
@@ -76,7 +76,7 @@ listing once one is published.
   blocks a coin-mining script URL; the rule itself is not executable code and
   is retained for filtering coverage. Firefox behavior still needs a manual
   smoke test. See the [Firefox validation report](docs/FIREFOX_AMO_VALIDATION_REPORT.md).
-- Browser-store listings have not been published.
+- Chrome and Edge store listings have not been published.
 
 ## Privacy and security
 
