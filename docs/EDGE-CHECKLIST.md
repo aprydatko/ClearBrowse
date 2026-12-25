@@ -1,7 +1,9 @@
 # Microsoft Edge Add-ons Publication Checklist
 
 Pre-submission verification for ClearBrowse. Items are checked against the
-current build unless marked TODO. Regenerate artifacts first:
+current build unless marked TODO. This is a pre-submission snapshot; ClearBrowse
+is now [published in Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/clearbrowse/eojimbjbfaccmgceebfmakbcafbfkhhm).
+Regenerate artifacts first:
 
 ```bash
 npm run typecheck && npm test && npm run check:baseline

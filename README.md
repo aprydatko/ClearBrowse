@@ -12,19 +12,21 @@ does not promise complete ad blocking on every site or streaming service.
 | Browser | Build | Availability |
 |---|---|---|
 | Google Chrome | Manifest V3; minimum version 121 | Release package prepared locally; store listing not published |
-| Microsoft Edge | Chromium Manifest V3 build | Release package prepared locally; store listing not published |
-| Mozilla Firefox | Firefox-specific Manifest V3 build and Gecko ID | [Install version 1.0.0 from Firefox Add-ons](https://addons.mozilla.org/addon/clearbrowse-ad-tracker-blocker/) (passed Mozilla automated screening) |
+| Microsoft Edge | Chromium Manifest V3 build | [Published in Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/clearbrowse/eojimbjbfaccmgceebfmakbcafbfkhhm) |
+| Mozilla Firefox | Firefox-specific Manifest V3 build and Gecko ID | [Published in Firefox Add-ons](https://addons.mozilla.org/addon/clearbrowse-ad-tracker-blocker/) (passed Mozilla automated screening) |
 
 Builds are browser-specific. Firefox uses a background-script manifest and
-excludes Chrome/Edge's unsupported DNR debug listener. The Firefox Add-ons
-listing is public; Chrome and Edge store listings are not published.
+excludes Chrome/Edge's unsupported DNR debug listener. Edge and Firefox have
+public store listings; the Chrome Web Store listing is not published.
 
 ## Download
 
 Versioned browser packages are distributed through
 [GitHub Releases](https://github.com/aprydatko/ClearBrowse/releases). If no
-release is listed yet, `v1.0.0` is still being prepared. For Firefox, install
-from the [Firefox Add-ons listing](https://addons.mozilla.org/addon/clearbrowse-ad-tracker-blocker/).
+release is listed yet, `v1.0.0` is still being prepared. For normal installation,
+use the [Microsoft Edge Add-ons listing](https://microsoftedge.microsoft.com/addons/detail/clearbrowse/eojimbjbfaccmgceebfmakbcafbfkhhm)
+or [Firefox Add-ons listing](https://addons.mozilla.org/addon/clearbrowse-ad-tracker-blocker/).
+The Chrome Web Store listing is not published.
 
 ## Install for local testing
 
@@ -45,8 +47,9 @@ npm run build:chrome   # or build:edge / build:firefox
   public end-user distribution channel.
 
 The browser-store packages are ZIP archives suitable for their respective
-submission workflows. For normal end-user Firefox installation, use the
-[Firefox Add-ons listing](https://addons.mozilla.org/addon/clearbrowse-ad-tracker-blocker/).
+submission workflows. For normal end-user installation, use the
+[Microsoft Edge Add-ons listing](https://microsoftedge.microsoft.com/addons/detail/clearbrowse/eojimbjbfaccmgceebfmakbcafbfkhhm)
+or [Firefox Add-ons listing](https://addons.mozilla.org/addon/clearbrowse-ad-tracker-blocker/).
 
 ## Features
 
@@ -76,7 +79,7 @@ submission workflows. For normal end-user Firefox installation, use the
   blocks a coin-mining script URL; the rule itself is not executable code and
   is retained for filtering coverage. Firefox behavior still needs a manual
   smoke test. See the [Firefox validation report](docs/FIREFOX_AMO_VALIDATION_REPORT.md).
-- Chrome and Edge store listings have not been published.
+- The Chrome Web Store listing has not been published.
 
 ## Privacy and security
 

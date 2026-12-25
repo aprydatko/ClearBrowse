@@ -23,9 +23,9 @@ store.
   The README links to the Releases page instead.
 - No screenshots were present; only extension icons were found, so no
   screenshot section was added.
-- No public Chrome Web Store, Edge Add-ons, or AMO listing URLs were found.
-  The README marks the listings as unpublished rather than linking to
-  unverified pages.
+- At the time this report was prepared (2026-12-20), no public Chrome Web
+  Store, Edge Add-ons, or AMO listing URLs had been found. The README then
+  marked the listings as unpublished rather than linking to unverified pages.
 
 ## Build and package audit
 
